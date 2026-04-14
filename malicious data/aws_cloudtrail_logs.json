@@ -10,7 +10,7 @@
         "accessKeyId": "AKIA9999999991",
         "userName": "user7"
       },
-      "eventTime": "2025-10-29T12:54:40Z",
+      "eventTime": "2025-10-29T08:28:00Z",
       "eventSource": "ec2.amazonaws.com",
       "eventName": "CreateSnapshot",
       "awsRegion": "us-east-1",
@@ -25,6 +25,202 @@
       "eventType": "AwsApiCall",
       "managementEvent": true,
       "recipientAccountId": "123456789012"
-    }
+  },
+
+  {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDA1111111111111",
+        "arn": "arn:aws:iam::123456789012:user/dev-user",
+        "accountId": "123456789012",
+        "accessKeyId": "AKIA1111111111",
+        "userName": "dev-user"
+      },
+      "eventTime": "2025-10-29T10:15:20Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "192.168.1.10",
+      "userAgent": "aws-cli/2.0",
+      "requestParameters": {},
+      "responseElements": null,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012"
+  },
+
+  {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDA9999999999991",
+        "arn": "arn:aws:iam::123456789012:user/user7",
+        "accountId": "123456789012",
+        "accessKeyId": "AKIA9999999991",
+        "userName": "user7"
+      },
+      "eventTime": "2025-10-29T08:28:30Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "CreateAccessKey",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "116.227.215.209",
+      "userAgent": "aws-cli/2.0",
+      "requestParameters": {
+        "userName": "user7"
+      },
+      "responseElements": {
+        "accessKey": {
+          "accessKeyId": "AKIAATTACKKEY1",
+          "status": "Active"
+        }
+      },
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012"
+  },
+
+  {
+    "eventVersion": "1.08",
+    "userIdentity": {
+      "type": "IAMUser",
+      "principalId": "AIDA2222222222222",
+      "arn": "arn:aws:iam::123456789012:user/app-user",
+      "accountId": "123456789012",
+      "accessKeyId": "AKIA2222222222",
+      "userName": "app-user"
+    },
+    "eventTime": "2025-10-29T10:20:10Z",
+    "eventSource": "s3.amazonaws.com",
+    "eventName": "GetObject",
+    "awsRegion": "us-east-1",
+    "sourceIPAddress": "10.0.0.5",
+    "userAgent": "aws-sdk-java/1.12",
+    "requestParameters": {
+      "bucketName": "app-data",
+      "key": "reports/report1.csv"
+    },
+    "responseElements": null,
+    "eventType": "AwsApiCall",
+    "managementEvent": false,
+    "recipientAccountId": "123456789012"
+  },
+
+  {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDA9999999999991",
+        "arn": "arn:aws:iam::123456789012:user/user7",
+        "accountId": "123456789012",
+        "accessKeyId": "AKIAATTACKKEY1",
+        "userName": "user7"
+      },
+      "eventTime": "2025-10-29T08:29:20Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBuckets",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "116.227.215.209",
+      "userAgent": "aws-cli/2.0",
+      "requestParameters": null,
+      "responseElements": {
+        "buckets": [
+          {"name": "prod-data-bucket"},
+          {"name": "backup-logs"}
+        ]
+      },
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012"
+  },
+
+  {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDA2222222222222",
+        "arn": "arn:aws:iam::123456789012:user/app-user",
+        "accountId": "123456789012",
+        "accessKeyId": "AKIA2222222222",
+        "userName": "app-user"
+      },
+      "eventTime": "2025-10-29T10:22:45Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.0.5",
+      "userAgent": "aws-sdk-java/1.12",
+      "requestParameters": {
+        "bucketName": "app-data",
+        "key": "uploads/file1.txt"
+      },
+      "responseElements": {
+        "etag": "\"abc123xyz\""
+      },
+      "eventType": "AwsApiCall",
+      "managementEvent": false,
+      "recipientAccountId": "123456789012"
+  },
+
+  {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDA9999999999991",
+        "arn": "arn:aws:iam::123456789012:user/user7",
+        "accountId": "123456789012",
+        "accessKeyId": "AKIAATTACKKEY1",
+        "userName": "user7"
+      },
+      "eventTime": "2025-10-29T08:30:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "DeleteUser",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "116.227.215.209",
+      "userAgent": "aws-cli/2.0",
+      "requestParameters": {
+        "userName": "admin-user"
+      },
+      "responseElements": null,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012"
+  },
+
+  {
+      "eventVersion": "1.08",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDA3333333333333",
+        "arn": "arn:aws:iam::123456789012:user/admin-user",
+        "accountId": "123456789012",
+        "accessKeyId": "AKIA3333333333",
+        "userName": "admin-user"
+      },
+      "eventTime": "2025-10-29T11:00:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "StartInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.10",
+      "userAgent": "console.amazonaws.com",
+      "requestParameters": {
+        "instancesSet": {
+          "items": [
+            {"instanceId": "i-1234567890abcdef0"}
+          ]
+        }
+      },
+      "responseElements": {
+        "instancesSet": {
+          "items": [
+            {"instanceId": "i-1234567890abcdef0", "currentState": {"name": "pending"}}
+          ]
+        }
+      },
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012"
+  }
+
   ]
 }
